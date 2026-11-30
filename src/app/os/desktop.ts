@@ -163,7 +163,7 @@ export class Desktop {
       this.now.set(new Date());
       const t = setInterval(() => this.now.set(new Date()), 15000);
       destroy.onDestroy(() => clearInterval(t));
-      const booting = this.doc.documentElement.classList.contains('boot');
+      const booting = this.doc.documentElement.classList.contains('is-booting');
       this.toasts.welcome(booting ? 2200 : 900, matchMedia('(min-width: 761px)').matches);
     });
   }

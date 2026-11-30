@@ -42,8 +42,8 @@
       var desktop = /^\/(ar\/?)?$/.test(path);
       if (!reduce && desktop && !get(ss, 'zl:boot')) {
         try { ss.setItem('zl:boot', '1'); } catch (e) {}
-        d.classList.add('boot');
-        var end = function () { d.classList.add('booted'); setTimeout(function () { d.classList.remove('boot'); }, 320); };
+        d.classList.add('is-booting');
+        var end = function () { d.classList.add('is-booted'); setTimeout(function () { d.classList.remove('is-booting'); }, 320); };
         var t = setTimeout(end, 1650);
         var skip = function (e) { if (e && e.target && e.target.closest && e.target.closest('.boot__classic')) return; clearTimeout(t); end(); };
         addEventListener('keydown', skip, { once: true });

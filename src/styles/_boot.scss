@@ -1,13 +1,13 @@
 /* ---------- Boot log (index.html) ---------- */
 .boot { display: none; }
-html.boot .boot {
+html.is-booting .boot {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999;
   background: #05060a; color: #c8cede; font-family: var(--font-mono); font-size: 13.5px;
   animation: boot-out 0.32s var(--ease) 1.4s forwards;
 }
-html.boot.booted .boot { animation: boot-out 0.28s var(--ease) forwards; }
-html.boot .os { animation: desk-in 0.7s var(--ease) 1.45s both; }
-html.boot.booted .os { animation: desk-in 0.6s var(--ease) both; }
+html.is-booting.is-booted .boot { animation: boot-out 0.28s var(--ease) forwards; }
+html.is-booting .os { animation: desk-in 0.7s var(--ease) 1.45s both; }
+html.is-booting.is-booted .os { animation: desk-in 0.6s var(--ease) both; }
 @keyframes boot-out {
   0% { opacity: 1; filter: none; transform: none; }
   30% { opacity: 1; filter: hue-rotate(80deg) saturate(3); transform: skewX(-4deg) scale(1.01); clip-path: inset(10% 0 40% 0); }
