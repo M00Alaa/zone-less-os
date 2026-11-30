@@ -13,7 +13,7 @@ const en = {
         'The portfolio of Mohamed Alaa, Angular frontend developer (3+ years, Angular 12 to latest), built as a zoneless web OS: draggable windows managed by Angular Signals, a terminal and his CV as an app. Remote, available now.',
     },
     classic: {
-      title: 'Classic view — Mohamed Alaa, Angular Frontend Developer',
+      title: 'Classic view — Angular Frontend Developer',
       description:
         'One-page résumé of Mohamed Alaa: Angular frontend developer in Cairo (UTC+2), 3+ years in production. Projects, experience, skills, CV download and contact.',
     },
@@ -170,7 +170,7 @@ const ar: OsStrings = {
         'معرض أعمال محمد علاء، مطوّر واجهات أمامية Angular (أكثر من 3 سنوات، من Angular 12 حتى أحدث إصدار)، مبني كنظام تشغيل ويب بدون zone.js: نوافذ قابلة للسحب تديرها Angular Signals وطرفية وسيرة ذاتية كتطبيق. متاح فورًا للعمل عن بُعد.',
     },
     classic: {
-      title: 'العرض الكلاسيكي — محمد علاء، مطوّر واجهات أمامية Angular',
+      title: 'العرض الكلاسيكي — مطوّر واجهات أمامية Angular',
       description:
         'سيرة ذاتية في صفحة واحدة لمحمد علاء: مطوّر واجهات أمامية Angular في القاهرة (UTC+2) بخبرة أكثر من 3 سنوات في بيئة الإنتاج. المشاريع والخبرات والمهارات وتحميل السيرة الذاتية والتواصل.',
     },

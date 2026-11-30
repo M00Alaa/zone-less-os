@@ -1,0 +1,14 @@
+# Mohamed Alaa — Angular Frontend Developer
+
+> Portfolio of Mohamed Alaa, an Angular frontend developer in Cairo, Egypt (UTC+2) with 3+ years in production (Angular 12 through the latest release). Available immediately for remote roles. This site ("zone-less OS") is built with Angular 22, zoneless change detection, Signals and prerendered SSR.
+
+## Pages
+- [Desktop (English)](https://zone-less-os.vercel.app/): the portfolio as a web OS — projects, experience, skills, CV, terminal, contact.
+- [Desktop (Arabic)](https://zone-less-os.vercel.app/ar): the same, mirrored right-to-left.
+- [Classic view](https://zone-less-os.vercel.app/classic): a fast one-page résumé with all projects, experience and skills.
+- [CV (PDF)](https://zone-less-os.vercel.app/Mohamed_Alaa_Frontend_Developer_CV.pdf)
+
+## Contact
+- [Email](mailto:mohamedalaa.ng@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/mohamed-alaa-8a386923b/)
+- [GitHub](https://github.com/M00Alaa)
