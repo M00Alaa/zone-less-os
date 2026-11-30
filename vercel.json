@@ -59,6 +59,10 @@
     {
       "source": "/ar/:path((?!.*\\.).*)",
       "destination": "/ar/404/index.html"
+    },
+    {
+      "source": "/:path((?!ar(?:/|$)).*)",
+      "destination": "/404/index.html"
     }
   ]
 }
