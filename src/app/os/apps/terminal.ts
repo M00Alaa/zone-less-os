@@ -44,7 +44,7 @@ const APP_WORDS: Record<string, AppId> = {
     <form class="term__row" (submit)="run($event)">
       <label class="term__ps" for="term-input" dir="ltr">mohamed@zone-less:~$</label>
       <input #input id="term-input" class="term__input" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"
-             [value]="value()" (input)="value.set($any($event.target).value)" (keydown)="keys($event)" enterkeyhint="send" />
+ (input)="value.set($any($event.target).value)" (keydown)="keys($event)" enterkeyhint="send" />
     </form>
   `,
 })
@@ -73,6 +73,12 @@ export class TerminalApp {
     afterRenderEffect(() => this.input().nativeElement.focus({ preventScroll: true }));
   }
 
+  /** Writes both the signal and the DOM (the input is uncontrolled to avoid stale [value] diffs). */
+  private setValue(v: string): void {
+    this.value.set(v);
+    this.input().nativeElement.value = v;
+  }
+
   private t(en: string, ar: string): string {
     return this.i18n.lang() === 'ar' ? ar : en;
   }
@@ -90,17 +96,17 @@ export class TerminalApp {
     if (e.key === 'ArrowUp' && h.length) {
       e.preventDefault();
       this.cursor = this.cursor < 0 ? h.length - 1 : Math.max(0, this.cursor - 1);
-      this.value.set(h[this.cursor]);
+      this.setValue(h[this.cursor]);
     } else if (e.key === 'ArrowDown' && this.cursor >= 0) {
       e.preventDefault();
       this.cursor = this.cursor + 1 >= h.length ? -1 : this.cursor + 1;
-      this.value.set(this.cursor < 0 ? '' : h[this.cursor]);
+      this.setValue(this.cursor < 0 ? '' : h[this.cursor]);
     } else if (e.key === 'Tab') {
       e.preventDefault();
-      const v = this.value();
+      const v = this.input().nativeElement.value;
       const words = ['help', 'whoami', 'projects', 'open ', 'experience', 'skills', 'cv', 'contact', 'monitor', 'ng serve mohamed', 'ng version', 'lang ar', 'lang en', 'theme light', 'theme dark', 'classic', 'social', 'date', 'clear', ...PROJECTS.map((p) => 'open ' + p.slug)];
       const hit = words.find((w) => w.startsWith(v) && w !== v);
-      if (hit && v) this.value.set(hit);
+      if (hit && v) this.setValue(hit);
     } else if (e.key === 'l' && e.ctrlKey) {
       e.preventDefault();
       this.state.lines.set([]);
@@ -109,8 +115,8 @@ export class TerminalApp {
 
   protected run(e: Event): void {
     e.preventDefault();
-    const raw = this.value().trim();
-    this.value.set('');
+    const raw = this.input().nativeElement.value.trim();
+    this.setValue('');
     this.cursor = -1;
     this.print('in', raw);
     if (!raw) return;

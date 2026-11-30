@@ -57,7 +57,9 @@
   .win__body { padding: 18px 18px calc(30px + env(safe-area-inset-bottom)); }
   .win:not(.win--focused) .win__bar { opacity: 1; }
 
-  .toasts { position: fixed; top: calc(var(--menubar) + env(safe-area-inset-top) + 6px); left: 10px; right: 10px; margin: 0; width: auto; }
+  .toasts { position: fixed; top: calc(var(--menubar) + env(safe-area-inset-top) + 6px); bottom: auto; left: 10px; right: 10px; margin: 0; width: auto; }
+  .toast { animation-name: toast-drop; }
+  @keyframes toast-drop { from { opacity: 0; transform: translateY(-24px) scale(0.92); } }
   .toast:not(:last-child), .has-app .toasts { display: none; }
   .snap { display: none; }
   .paper { padding: 24px 18px; }
