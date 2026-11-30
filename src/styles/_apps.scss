@@ -167,7 +167,7 @@
 .term__input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fff; caret-color: #ff4f8b; font: inherit; padding: 4px 0; }
 
 /* ---------- Mail ---------- */
-.mail__to { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.mail__to { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .mail__to > span:first-child { color: var(--muted); }
 .mail__direct { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 
