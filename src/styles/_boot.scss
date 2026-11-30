@@ -1,0 +1,38 @@
+/* ---------- Boot log (index.html) ---------- */
+.boot { display: none; }
+html.boot .boot {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999;
+  background: #05060a; color: #c8cede; font-family: var(--font-mono); font-size: 13.5px;
+  animation: boot-out 0.32s var(--ease) 1.4s forwards;
+}
+html.boot.booted .boot { animation: boot-out 0.28s var(--ease) forwards; }
+html.boot .os { animation: desk-in 0.7s var(--ease) 1.45s both; }
+html.boot.booted .os { animation: desk-in 0.6s var(--ease) both; }
+@keyframes boot-out {
+  0% { opacity: 1; filter: none; transform: none; }
+  30% { opacity: 1; filter: hue-rotate(80deg) saturate(3); transform: skewX(-4deg) scale(1.01); clip-path: inset(10% 0 40% 0); }
+  45% { clip-path: inset(50% 0 10% 0); transform: skewX(3deg); }
+  60% { clip-path: none; transform: none; }
+  100% { opacity: 0; visibility: hidden; transform: scale(1.04); }
+}
+@keyframes desk-in { from { transform: scale(1.035); } }
+.boot__inner { width: min(560px, 88vw); }
+.boot__brand { color: #fff; font-weight: 500; margin-bottom: 14px; letter-spacing: 0.02em; }
+.boot__brand span { color: #6b7389; }
+.bl { opacity: 0; animation: bl-in 0.01s linear forwards; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bl b { font-weight: 500; color: #4ade80; }
+.bl--warn b { color: #fbbf24; }
+.bl--big { font-size: clamp(22px, 5vw, 34px); color: #fff; margin: 10px 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+.bl--big span { color: #4ade80; }
+.bl--go { color: #ff6ea1; }
+@for $i from 2 through 9 { .boot__inner > :nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.13}s; } }
+@keyframes bl-in { to { opacity: 1; } }
+.boot__caret { display: inline-block; width: 8px; height: 1.05em; background: currentColor; margin-inline-start: 4px; vertical-align: -0.15em; animation: caret 0.5s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.boot__bar { margin-top: 16px; height: 2px; background: #1a1d29; border-radius: 2px; overflow: hidden; }
+.boot__bar i { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #ff4f8b, #8b6bff, #2ee6d6); animation: bar 1.3s var(--ease) both; }
+@keyframes bar { from { transform: scaleX(0); } }
+.boot__hint { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; font-size: 12.5px; color: #8a92a8; }
+.boot__classic { color: #8fd8ff; margin-inline-start: 6px; }
+html[lang='ar'] .boot__en, html:not([lang='ar']) .boot__ar { display: none; }
+.boot__ar { font-family: 'IBM Plex Sans Arabic', sans-serif; }

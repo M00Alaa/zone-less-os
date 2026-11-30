@@ -1,0 +1,17 @@
+/* Global styles for zone-less OS. Component styles live here (not in components) to keep
+   every window's CSS in the critical path and the component style budget at zero. */
+@use 'styles/fonts';
+@use 'styles/base';
+@use 'styles/boot';
+@use 'styles/os';
+@use 'styles/apps';
+@use 'styles/mobile';
+@use 'styles/classic';
+
+/* Reduced motion: no drifting wallpaper, no genie/boot animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .boot { display: none !important; }
+  .wall__blob { animation: none !important; }
+}

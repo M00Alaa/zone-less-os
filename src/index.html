@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Mohamed Alaa — Angular Frontend Developer · Zone-less OS</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="The portfolio of Mohamed Alaa, Angular frontend developer (3+ years, Angular 12 to latest), built as a zoneless web OS. Remote, available now.">
+  <meta name="author" content="Mohamed Alaa">
+  <meta name="theme-color" content="#06070c">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:site_name" content="Mohamed Alaa — Zone-less OS">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Alaa, Angular Frontend Developer. Available for remote roles.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@MoAlaa03">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Before first paint: language redirect, theme, motion, and the (once per session) boot log. */
+    (function () {
+      var d = document.documentElement, ls = null, ss = null, reduce = false;
+      try { ls = window.localStorage; ss = window.sessionStorage; } catch (e) {}
+      var get = function (s, k) { try { return s && s.getItem(k); } catch (e) { return null; } };
+      var path = location.pathname, isAr = /^\/ar(\/|$)/.test(path), want = get(ls, 'zl:lang');
+      if (want === 'ar' && !isAr) { location.replace('/ar' + (path === '/' ? '' : path) + location.search + location.hash); }
+      else if (want === 'en' && isAr) { location.replace((path.replace(/^\/ar/, '') || '/') + location.search + location.hash); }
+      d.lang = isAr ? 'ar' : 'en';
+      d.dir = isAr ? 'rtl' : 'ltr';
+      var theme = get(ls, 'zl:theme') === 'light' ? 'light' : 'dark';
+      d.setAttribute('data-theme', theme);
+      d.style.colorScheme = theme;
+      if (theme === 'light') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#e9ecf5'; }
+      try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      d.classList.add('js');
+      if (!reduce) d.classList.add('motion');
+      var desktop = /^\/(ar\/?)?$/.test(path);
+      if (!reduce && desktop && !get(ss, 'zl:boot')) {
+        try { ss.setItem('zl:boot', '1'); } catch (e) {}
+        d.classList.add('boot');
+        var end = function () { d.classList.add('booted'); setTimeout(function () { d.classList.remove('boot'); }, 320); };
+        var t = setTimeout(end, 1650);
+        var skip = function (e) { if (e && e.target && e.target.closest && e.target.closest('.boot__classic')) return; clearTimeout(t); end(); };
+        addEventListener('keydown', skip, { once: true });
+        addEventListener('pointerdown', skip, { once: true });
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohamed Alaa",
+    "jobTitle": "Angular Frontend Developer",
+    "description": "Angular frontend developer building SaaS and enterprise frontends. 3+ years in production, Angular 12 through the latest release.",
+    "url": "https://zone-less-os.vercel.app/",
+    "image": "https://zone-less-os.vercel.app/og-image.png",
+    "email": "mailto:mohamedalaa.ng@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+    "worksFor": { "@type": "Organization", "name": "Amasi Tech", "url": "https://www.amasi.tech/" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Menoufia University" },
+    "knowsAbout": ["Angular", "TypeScript", "RxJS", "Angular Signals", "NgRx", "Angular SSR", "RTL / i18n", "SaaS dashboards"],
+    "knowsLanguage": ["en", "ar"],
+    "sameAs": ["https://www.linkedin.com/in/mohamed-alaa-8a386923b/", "https://github.com/M00Alaa", "https://x.com/MoAlaa03"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Boot log: ~1.6 s, once per session, only on the desktop route, skippable with any key/click,
+       never shown with prefers-reduced-motion. Pure CSS; recruiters can jump to the classic view. -->
+  <div class="boot" dir="ltr">
+    <div class="boot__inner" aria-hidden="true">
+      <p class="boot__brand">zone-less OS <span>v22.3 · Angular</span></p>
+      <p class="bl"><b>[&nbsp;&nbsp;OK&nbsp;&nbsp;]</b> Mounted /home/mohamed-alaa</p>
+      <p class="bl"><b>[&nbsp;&nbsp;OK&nbsp;&nbsp;]</b> Loaded @angular/core · standalone components</p>
+      <p class="bl"><b>[&nbsp;&nbsp;OK&nbsp;&nbsp;]</b> Change detection → signals</p>
+      <p class="bl bl--warn"><b>[&nbsp;SKIP&nbsp;]</b> zone.js</p>
+      <p class="bl bl--big">Zone.js not found <span>✓</span></p>
+      <p class="bl"><b>[&nbsp;&nbsp;OK&nbsp;&nbsp;]</b> Hydrating prerendered desktop</p>
+      <p class="bl bl--go">Starting desktop<span class="boot__caret"></span></p>
+      <div class="boot__bar"><i></i></div>
+    </div>
+    <p class="boot__hint">
+      <span class="boot__en">Press any key to skip ·</span><span class="boot__ar">اضغط أي مفتاح للتخطي ·</span>
+      <a class="boot__classic boot__en" href="/classic">Skip to classic view →</a><a class="boot__classic boot__ar" href="/ar/classic">العرض الكلاسيكي ←</a>
+    </p>
+  </div>
+  <app-root></app-root>
+</body>
+</html>
